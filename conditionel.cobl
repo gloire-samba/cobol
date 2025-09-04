@@ -1,0 +1,94 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. conditionel.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-1.
+       ENVIRONMENT DIVISION.
+       
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+           CLASS PassingScore is "A" THRU "C", "D".
+
+       
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 Age  PIC 9(2) VALUE 0.
+       01 Grade PIC 9(2) VALUE 0.
+       01 Score PIC X(1) VALUE "B".
+
+       01 CanVoteFlag PIC 9(1) VALUE 0.
+           88 CanVote VALUE 1.
+           88 CannotVote VALUE 0.
+       
+       01 TestNumber PIC X.
+           88 IsPrime VALUE "2","3","5","7".
+           88 IsODD VALUE "1","3","5","7","9".
+           88 IsEVEN VALUE "2","4","6","8","10".
+           88 IsLessThan5 VALUE  "0" THRU "4".
+           88 ANumber VALUE "0" THRU "9".
+
+       PROCEDURE DIVISION . 
+
+           DISPLAY "Enter your age : " WITH NO ADVANCING .
+           ACCEPT Age .
+
+           IF  Age >= 18 THEN 
+               DISPLAY "You can vote"
+           ELSE 
+               DISPLAY "You cannot vote"
+           END-IF 
+
+           IF Age LESS THAN 5 THEN
+              DISPLAY "STAY HOME"
+           END-IF  
+
+           IF Age  = 5 THEN
+              DISPLAY "GO TO KINDERGARTEN"
+           END-IF 
+
+           IF Age > 5 AND AGE < 18 THEN
+              COMPUTE Grade  = Age - 5
+              DISPLAY "GO TO GRADE " Grade
+           END-IF
+
+           IF AGE GREATER OR EQUAL TO 18 THEN
+
+              DISPLAY "GO TO COLLEGE"
+           END-IF 
+
+           IF Score IS PassingScore THEN
+
+              DISPLAY "You passed"
+           ELSE 
+              DISPLAY "You failed"
+           END-IF 
+
+           IF Score IS NOT NUMERIC THEN
+              DISPLAY "Score is not a number"
+           END-IF
+
+           IF Age >= 18 THEN
+              SET CanVote TO TRUE
+           ELSE 
+              SET CannotVote TO TRUE
+           END-IF 
+
+           DISPLAY "vote " CanVoteFlag
+
+           DISPLAY "Enter a sigle number or x to exit : " 
+           ACCEPT TestNumber
+
+           *> boucle tan que
+           PERFORM UNTIL NOT ANumber 
+              EVALUATE TRUE 
+                 WHEN IsPrime DISPLAY "prime"
+                 WHEN IsODD DISPLAY "odd"
+                 WHEN IsEVEN DISPLAY "even"
+                 WHEN IsLessThan5 DISPLAY "less than 5"
+                 WHEN OTHER DISPLAY "Default Action"
+              END-EVALUATE 
+              ACCEPT TestNumber 
+           END-PERFORM
+
+           STOP RUN .

@@ -1,0 +1,31 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. paragraphe.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+       ENVIRONMENT DIVISION.
+       
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       PROCEDURE DIVISION . 
+       SubOne.
+           DISPLAY "In PARAGRAPHE 1"
+           PERFORM SubTwo
+           DISPLAY "Return in Paragraphe 1"
+           PERFORM SubFour 2 TIMES
+           STOP RUN.
+
+       SubTwo.
+           DISPLAY "In Paragraphe 2"
+           PERFORM SubThree
+           DISPLAY "Return in Paragraphe 2".
+
+       SubThree.
+           DISPLAY "In Paragraphe 3".
+
+       SubFour.
+           DISPLAY "repeat" .

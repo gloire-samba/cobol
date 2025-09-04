@@ -1,0 +1,32 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. dataTransformation.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+       ENVIRONMENT DIVISION.
+
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 StartNum PIC 9(8)V9(2) VALUE 00001123.55 .
+       01 NotZero PIC ZZZZZZZ9.99 .
+       01 NotZeroPlusC PIC ZZ,ZZZ,ZZ9.99 .
+       01 Dollar PIC $$,$$$,$$9.99 .
+       01 BDay PIC 9(8) VALUE 12211974 .
+       01 Adate PIC 99/99/9999 .
+
+       PROCEDURE DIVISION .
+
+           MOVE StartNum TO NotZero .
+           DISPLAY NotZero .
+           MOVE StartNum TO NotZeroPlusC .
+           DISPLAY NotZeroPlusC .
+           MOVE StartNum TO Dollar .
+           DISPLAY Dollar .
+           MOVE BDay TO Adate .
+           DISPLAY Adate .
+
+           STOP RUN.

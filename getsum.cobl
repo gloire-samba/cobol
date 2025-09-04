@@ -1,0 +1,19 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. getsum.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+       ENVIRONMENT DIVISION.
+
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       DATA DIVISION. 
+       LINKAGE SECTION .
+       01 LNum1 PIC 9 VALUE  5.
+       01 LNum2 PIC 9 VALUE 4 .
+       01 LSum1 PIC 9(2) .
+
+       PROCEDURE DIVISION USING LNum1, LNum2, LSum1  . 
+
+           COMPUTE LSum1 = LNum1 + LNum2 .
+           Exit PROGRAM .

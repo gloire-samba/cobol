@@ -1,0 +1,46 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. filesManipulationLecture.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL. 
+           SELECT CustomerFile ASSIGN TO "CustomerFIleTerminal.dat"
+              ORGANIZATION IS LINE SEQUENTIAL
+              ACCESS IS SEQUENTIAL . 
+
+       DATA DIVISION. 
+       FILE SECTION.
+       FD CustomerFile.
+       01 CustomerData.
+           02 IDnum  PIC 9(5).
+           02 CustomerName.
+              03 FirstName PIC X(15).
+              03 LastName  PIC X(15).
+       
+
+       WORKING-STORAGE SECTION.
+       01 WSCustomerData.
+           02 WSIDnum PIC 9(5).
+           02 WSCustomerName.
+              03 WSFirstName PIC X(15).
+              03 WSLastName  PIC X(15).
+
+       01 WEOF PIC A(1) .
+
+       PROCEDURE DIVISION.
+           OPEN INPUT   CustomerFile
+
+               PERFORM UNTIL WEOF = "Y"
+                   READ CustomerFile INTO WSCustomerData
+                       AT END MOVE "Y" TO WEOF
+                       NOT AT END DISPLAY WSCustomerData
+                   END-READ
+               END-PERFORM
+                   
+           CLOSE CustomerFile
+           STOP RUN.

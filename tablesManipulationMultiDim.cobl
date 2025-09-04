@@ -1,0 +1,32 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. tableManipulationMultiDim.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-3.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+
+       01 Custable.
+           02 CustName OCCURS 5 TIMES.
+              03 FName PIC X(15).
+              03 LName  PIC X(15).
+
+       PROCEDURE DIVISION.
+           MOVE "Paul" TO FName(1) .
+           MOVE "Smith" TO LName (1).
+           MOVE "IVY" TO FName (2) .
+           MOVE "Smith" TO LName (2).
+           DISPLAY Custname(1)
+           DISPLAY Custable  
+
+           STOP RUN. 
+           

@@ -1,0 +1,65 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. math.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-08-31.
+       ENVIRONMENT DIVISION.
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 Num1 PIC 9 VALUE ZEROES.
+       01 Num2 PIC 9 VALUE ZEROES.
+       01 Num3 PIC 9 VALUE ZEROES.
+       01 ANS PIC 9(2)V9(3) VALUE ZEROES.
+       01 Rem PIC 9(2)V9(3).
+
+
+       PROCEDURE DIVISION . 
+           DISPLAY "Enter 2 values to sum".
+           ACCEPT Num1 .
+           ACCEPT Num2 .
+
+           ADD Num1 TO Num2 GIVING ANS .
+           DISPLAY Num1 " + " Num2 " = " ANS .
+
+           SUBTRACT Num1 FROM Num2 GIVING ANS .
+           DISPLAY Num1 " - " Num2 " = " ANS .
+
+           MULTIPLY Num1 BY Num2 GIVING ANS .
+           DISPLAY Num1 " * " Num2 " = " ANS .
+
+           DIVIDE Num1 BY Num2 GIVING ANS .
+           DISPLAY Num1 " / " Num2 " = " ANS .
+
+           DIVIDE Num1 BY  Num2 GIVING ANS REMAINDER Rem.
+
+           DISPLAY Num1 " / " Num2 " = " ANS " Rem = " Rem .
+
+           ADD Num1,Num2,TO Num3 GIVING ANS .
+
+           ADD Num1,Num2,Num3 GIVING ANS .
+
+           COMPUTE ANS = Num1 + Num2 .
+           DISPLAY Num1 " + " Num2 " = " ANS .
+
+           COMPUTE ANS = Num1 - Num2 .
+           DISPLAY Num1 " - " Num2 " = " ANS .
+
+           COMPUTE ANS = Num1 * Num2 .
+           DISPLAY Num1 " * " Num2 " = " ANS .
+
+           COMPUTE ANS = Num1 / Num2 .
+           DISPLAY Num1 " / " Num2 " = " ANS .
+
+           COMPUTE ANS = Num1 ** 2 .
+           DISPLAY Num1 " ^ 2 = " ANS .
+
+           COMPUTE ANS = (3 + 5) * 2.
+           DISPLAY "3+5 * 2 = " ANS .
+
+           COMPUTE ANS ROUNDED  = 3.0 + 2.005
+
+
+
+           STOP RUN .

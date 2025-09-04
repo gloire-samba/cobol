@@ -1,0 +1,47 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. filesManipulationTerminal.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL. 
+           SELECT CustomerFile ASSIGN TO "CustomerFIleTerminal.dat"
+              ORGANIZATION IS LINE SEQUENTIAL
+              ACCESS IS SEQUENTIAL . 
+
+       DATA DIVISION. 
+       FILE SECTION.
+       FD CustomerFile.
+       01 CustomerData.
+           02 IDnum  PIC 9(5).
+           02 CustomerName.
+              03 FirstName PIC X(15).
+              03 LastName  PIC X(15).
+
+       WORKING-STORAGE SECTION.
+       01 WSCustomerData.
+           02 WSIDnum PIC 9(5).
+           02 WSCustomerName.
+              03 WSFirstName PIC X(15).
+              03 WSLastName  PIC X(15).
+
+       PROCEDURE DIVISION.
+           OPEN EXTEND  CustomerFile
+
+                 DISPLAY "Enter ID number: " WITH NO ADVANCING
+                 ACCEPT IDnum
+                 DISPLAY "Enter First Name: " WITH NO ADVANCING
+                 ACCEPT FirstName
+                 DISPLAY "Enter Last Name: " WITH NO ADVANCING
+                 ACCEPT LastName
+      
+                 WRITE CustomerData 
+
+                 END-WRITE 
+
+           CLOSE CustomerFile
+           STOP RUN.

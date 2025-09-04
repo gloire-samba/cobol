@@ -1,0 +1,86 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. Report.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL. 
+           SELECT CustomerReport ASSIGN TO "CustomerReport.rpt"
+              ORGANIZATION IS LINE SEQUENTIAL .
+           SELECT CustomerFile ASSIGN TO "CustomerFIleTerminal.dat"
+              ORGANIZATION IS LINE SEQUENTIAL
+ 
+
+       DATA DIVISION . 
+       FILE SECTION.
+       FD CustomerReport .
+       01 PrintLine PIC X(44).
+
+       FD CustomerFile.
+       01 CustomerData.
+           02 IDnum  PIC 9(5).
+           02 CustomerName.
+              03 FirstName PIC X(15).
+              03 LastName  PIC X(15).
+           88 WSEOF VALUE HIGH-VALUE  .
+       
+
+       WORKING-STORAGE SECTION.
+       01 PageHanding .
+           02 FILLER PIC X(13) VALUE "Customer List".
+       01 PageFooting.
+           02 FILLER PIC X(15) VALUE  SPACE .
+           02 FILLER PIC X(7) VALUE "Page : ".
+           02 PrnPageNum PIC Z9 .
+
+       01 Heads PIC X(36) VALUE "IDnum     FirstName     LastName".
+
+       01 CustomerDataLine .
+           02 FILLER PIC X VALUE SPACE .
+           02 PrnCustID PIC 9(5).
+           02 FILLER PIC X(4) VALUE SPACE .
+           02 PrnFirstName PIC X(15).
+           02 FILLER PIC X(2) VALUE SPACE .
+           02 PrnLastName PIC X(15).
+           
+       01 ReportFooting PIC X(13) VALUE "End of Report".
+       01 LineCount PIC 9(2) VALUE 0 .
+           88 NewPageRequired VALUE  40 THRU 43 .
+       01 PageCount PIC 9(2) VALUE 0 .
+
+       PROCEDURE DIVISION.
+           OPEN INPUT   CustomerFile
+           OPEN OUTPUT CustomerReport
+              PERFORM PrintPageHeading
+              READ CustomerFile AT END SET WSEOF TO TRUE
+              END-READ
+              PERFORM PrintRepotBody UNTIL WSEOF
+              WRITE PrintLine FROM ReportFooting AFTER ADVANCING 5 LINES      
+           CLOSE CustomerFile, CustomerReport .
+           STOP RUN.
+
+       PrintPageHeading.
+           WRITE PrintLine FROM PageHanding AFTER ADVANCING Page .
+           WRITE PrintLine FROM Heads AFTER ADVANCING 5 LINES . 
+           MOVE 3 TO LineCount .
+           ADD 1 TO PageCount .
+
+       PrintRepotBody.
+           IF NewPageRequired 
+              Move PageCount TO PrnPageNum
+              WRITE PrintLine FROM PageFooting AFTER ADVANCING 5 LINES
+              PERFORM PrintPageHeading
+           END-IF .
+
+           MOVE IDnum TO PrnCustID
+           MOVE FirstName TO PrnFirstName
+           MOVE LastName TO PrnLastName
+           WRITE PrintLine FROM CustomerDataLine AFTER ADVANCING 1 LINES
+           ADD 1 TO LineCount
+           READ CustomerFile AT END SET WSEOF TO TRUE
+           END-READ .
+

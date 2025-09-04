@@ -1,0 +1,118 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. indexFiles.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-3.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL. 
+           SELECT CustomerFile ASSIGN TO "customerFile.txt"
+              ORGANIZATION IS INDEXED 
+              ACCESS MODE IS RANDOM 
+              RECORD KEY IS IDnum .
+
+       DATA DIVISION. 
+       FILE SECTION.
+       FD CustomerFile.
+       01 CustomerData.
+           02 IDnum  PIC 9(2).
+           02 FirstName PIC X(15).
+           02 LastName  PIC X(15).
+
+       WORKING-STORAGE SECTION.
+       01 Choice PIC 9.
+       01 StayOpen PIC X VALUE "Y" .
+       01 CustExist PIC X.
+
+       PROCEDURE DIVISION.
+
+       StartPara.
+
+           OPEN I-O  CustomerFile
+
+              PERFORM UNTIL StayOpen ="N"
+                 DISPLAY " "
+                 DISPLAY "1. Add a customer"
+                 DISPLAY "2. Delete for a customer"
+                 DISPLAY "3. Update a customer"
+                 DISPLAY "4. Get customers"
+                 DISPLAY "0. Quit"
+                 DISPLAY " : " WITH NO ADVANCING 
+                 ACCEPT Choice 
+                 EVALUATE Choice
+                    WHEN 1 PERFORM AddCustomer
+                    WHEN 2 PERFORM DeleteCustomer
+                    WHEN 3 PERFORM UpdateCustomer
+                    WHEN 4 PERFORM GetCustomers
+                    WHEN OTHER MOVE "N" TO StayOpen
+                 END-EVALUATE
+              END-PERFORM
+
+           CLOSE CustomerFile
+           STOP RUN.
+
+       AddCustomer.
+           DISPLAY " "
+           DISPLAY "Enter the customer ID number : " WITH NO ADVANCING 
+           ACCEPT IDnum
+           DISPLAY "Enter the customer first name : " WITH NO ADVANCING 
+           ACCEPT FirstName
+           DISPLAY "Enter the customer last name : " WITH NO ADVANCING 
+           ACCEPT LastName
+           DISPLAY " "
+
+           WRITE CustomerData
+              INVALID KEY DISPLAY "Customer ID already exists"
+           END-WRITE .
+
+       DeleteCustomer.
+           DISPLAY " "
+           DISPLAY "Enter customer ID to delete  : " WITH NO ADVANCING 
+           ACCEPT IDnum
+           DELETE CustomerFile 
+              INVALID KEY DISPLAY "Customer ID does not exist"
+           END-DELETE .
+
+       UpdateCustomer.
+           MOVE "Y" TO CustExist .
+           DISPLAY " "
+           DISPLAY "Enter customer ID to update  : " WITH NO ADVANCING 
+           ACCEPT IDnum
+           READ CustomerFile 
+              INVALID KEY MOVE "N" TO CustExist
+           END-READ .
+           IF CustExist = "N" THEN
+              DISPLAY "Customer ID does not exist"
+           ELSE
+              DISPLAY "Enter customer first name : " WITH NO ADVANCING 
+              ACCEPT FirstName
+              DISPLAY "Enter customer last name : " WITH NO ADVANCING 
+              ACCEPT LastName
+              REWRITE CustomerData
+                 INVALID KEY DISPLAY "Customer ID already exists"
+              END-REWRITE
+           END-IF .
+
+       GetCustomers.
+           MOVE "Y" TO CustExist .
+           DISPLAY " "
+           DISPLAY "Enter customer ID to find  : " WITH NO ADVANCING 
+           ACCEPT IDnum
+           READ CustomerFile 
+              INVALID KEY MOVE "N" TO CustExist
+           END-READ .
+           IF CustExist = "N" THEN
+              DISPLAY "Customer ID does not exist"
+           ELSE
+              DISPLAY "Customer ID : " WITH NO ADVANCING 
+              DISPLAY IDnum
+              DISPLAY "Customer first name : " WITH NO ADVANCING 
+              DISPLAY FirstName
+              DISPLAY "Customer last name : " WITH NO ADVANCING 
+              DISPLAY LastName
+           END-IF .
+            
+

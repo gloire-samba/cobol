@@ -1,0 +1,43 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. variable.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-08-31.
+       ENVIRONMENT DIVISION.
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 UserName PIC X(30) VALUE "you".
+       01 Num1 PIC 9 VALUE ZEROES.
+       01 Num2 PIC 9 VALUE ZEROES.
+       01 Total PIC 9 VALUE ZEROES.
+       01 SSNum.
+           02 SSArea PIC 9(4).
+           02 SSGroup PIC 9(2).
+           02 SSSerial PIC 9(4).
+       78 PIValue VALUE 3.14.
+
+
+
+
+       PROCEDURE DIVISION . 
+           DISPLAY "what is your name ?" WITH NO ADVANCING .
+           ACCEPT UserName .
+           DISPLAY "Hello " UserName.
+           MOVE ZERO TO UserName .
+           DISPLAY "Enter 2 values to sum".
+           ACCEPT Num1 .
+           ACCEPT Num2 .
+           COMPUTE Total = Num1 + Num2 .
+           DISPLAY Num1 " + " Num2 " = " Total .
+           DISPLAY "Enter your  Social Security Number" .
+           ACCEPT SSNum.
+           DISPLAY "Area: " SSArea .
+           DISPLAY " Group: " SSGroup " " .
+           DISPLAY " Serial: " SSSerial .
+       
+
+
+           STOP RUN.
+

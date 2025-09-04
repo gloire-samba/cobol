@@ -1,0 +1,25 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. decimal.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+       ENVIRONMENT DIVISION.
+
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 Price PIC 9(4)V9(2) VALUE 0 .
+       01 TaxeRate PIC V9(4) VALUE 0.715 .
+       01 FullPrice PIC 9(4)V9(2) VALUE 0 .
+       PROCEDURE DIVISION . 
+           
+           DISPLAY "Enter the price : " WITH NO ADVANCING .
+           ACCEPT Price .
+
+           COMPUTE FullPrice ROUNDED = Price + (Price * TaxeRate) .
+
+           DISPLAY  "Price + Taxrate = " FullPrice .
+              STOP RUN.

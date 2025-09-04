@@ -1,0 +1,33 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. boucle.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-2.
+       ENVIRONMENT DIVISION.
+
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 Ind PIC 9(1) VALUE 0.
+
+       PROCEDURE DIVISION .
+
+           PERFORM OutputData WITH TEST AFTER UNTIL Ind > 5
+           Go TO FoorLoop.
+
+       OutputData. 
+           DISPLAY Ind.
+           ADD 1 TO Ind.
+
+       FoorLoop.
+           PERFORM OutputData2 VARYING Ind FROM 1 BY 1 UNTIL Ind = 5
+           STOP RUN.
+
+       OutputData2. 
+           DISPLAY Ind.
+
+
+           

@@ -1,0 +1,28 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. tableManipulation.
+       AUTHOR. Gloire .
+       DATE-WRITTEN. 2025-09-3.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION. 
+       SPECIAL-NAMES. 
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+
+       DATA DIVISION. 
+       FILE SECTION.
+
+       WORKING-STORAGE SECTION.
+       01 Table1.
+           02 Friend PIC X(15) OCCURS 4 TIMES.
+
+       PROCEDURE DIVISION.
+           MOVE "Joy" TO Friend(1) .
+           MOVE "Willow" TO Friend(2).
+           MOVE "IVY" TO Friend(3) .
+           DISPLAY Friend(1)
+           DISPLAY Table1 
+
+           STOP RUN. 
+           
